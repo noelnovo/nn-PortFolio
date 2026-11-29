@@ -147,6 +147,12 @@ export const portfolioItems: PortfolioItem[] = [
     Icon: TypeScriptIcon,
   },
   {
+    title: 'Gcorboud',
+    description: 'Hugo portfolio site with a WhatsApp-driven publishing pipeline: immutable Harbor images, ArgoCD GitOps, Vault secrets, and AI-generated titles via OpenCode/Beam Free.',
+    url: 'https://github.com/noelnovo/gcorboud',
+    Icon: GithubIcon,
+  },
+  {
     title: 'Spotify account checker',
     description: 'This console application checks if the given credentials are valid or not. Don\'t judge me its just for educational purposes.',
     url: 'https://github.com/noelnovo/SpotifyAccountChecker',

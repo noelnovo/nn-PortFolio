@@ -4,13 +4,16 @@ import Icon, {IconProps} from './Icon';
 
 const GcorboudIcon: FC<IconProps> = memo(props => (
   <Icon {...props}>
-    <image
-      href="https://gcorboud.com/favicon-g-64.png"
-      width="128"
-      height="128"
-      x="0"
-      y="0"
-    />
+    <text
+      x="64"
+      y="90"
+      textAnchor="middle"
+      fontSize="90"
+      fontWeight="bold"
+      fill="currentColor"
+      fontFamily="sans-serif">
+      g
+    </text>
   </Icon>
 ));
 

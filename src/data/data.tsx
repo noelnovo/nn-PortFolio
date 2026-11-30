@@ -11,6 +11,7 @@ import AndroidIcon from '../components/Icon/AndroidIcon';
 import CustomCarIcon from '../components/Icon/CustomCarIcon';
 import DotNetIcon from '../components/Icon/DotNetIcon';
 import GithubIcon from '../components/Icon/GithubIcon';
+import GcorboudIcon from '../components/Icon/GcorboudIcon';
 import GoIcon from '../components/Icon/GoIcon';
 import InstagramIcon from '../components/Icon/InstagramIcon';
 import LinkedInIcon from '../components/Icon/LinkedInIcon';
@@ -150,7 +151,7 @@ export const portfolioItems: PortfolioItem[] = [
     title: 'Gcorboud',
     description: 'Hugo portfolio site with a WhatsApp-driven publishing pipeline: immutable Harbor images, ArgoCD GitOps, Vault secrets, and AI-generated titles via OpenCode/Beam Free.',
     url: 'https://github.com/noelnovo/gcorboud',
-    Icon: GithubIcon,
+    Icon: GcorboudIcon,
   },
   {
     title: 'Spotify account checker',

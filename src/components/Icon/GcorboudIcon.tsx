@@ -1,12 +1,17 @@
 import {FC, memo} from 'react';
 
-const GcorboudIcon: FC<React.ImgHTMLAttributes<HTMLImageElement>> = memo(props => (
-  <img
-    alt="Gcorboud"
-    {...props}
-    src="https://gcorboud.com/favicon-g-64.png"
-    style={{ objectFit: 'contain', ...(props.style || {}) }}
-  />
+import Icon, {IconProps} from './Icon';
+
+const GcorboudIcon: FC<IconProps> = memo(props => (
+  <Icon {...props}>
+    <image
+      href="https://gcorboud.com/favicon-g-64.png"
+      width="128"
+      height="128"
+      x="0"
+      y="0"
+    />
+  </Icon>
 ));
 
 export default GcorboudIcon;

@@ -1,11 +1,11 @@
 import {FC, memo} from 'react';
 
-const GcorboudIcon: FC<{className?: string}> = memo(props => (
+const GcorboudIcon: FC<React.ImgHTMLAttributes<HTMLImageElement>> = memo(props => (
   <img
     alt="Gcorboud"
-    className={props.className}
+    {...props}
     src="https://gcorboud.com/favicon-g-64.png"
-    style={{ objectFit: 'contain' }}
+    style={{ objectFit: 'contain', ...(props.style || {}) }}
   />
 ));
 

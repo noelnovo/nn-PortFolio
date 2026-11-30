@@ -20,6 +20,7 @@ const GcorboudIcon: FC<IconProps> = memo(props => (
       fontFamily="sans-serif">
       g
     </text>
+    {props.children}
   </svg>
 ));
 

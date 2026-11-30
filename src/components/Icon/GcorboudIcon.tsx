@@ -1,8 +1,10 @@
-import {FC} from 'react';
+import {FC, memo} from 'react';
 
-const GcorboudIcon: FC<{className?: string}> = ({className}) => (
+import {IconProps} from './Icon';
+
+const GcorboudIcon: FC<IconProps> = memo(props => (
   <svg
-    className={className}
+    className={props.className}
     fill="currentColor"
     viewBox="0 0 128 128"
     width="128"
@@ -19,6 +21,6 @@ const GcorboudIcon: FC<{className?: string}> = ({className}) => (
       g
     </text>
   </svg>
-);
+));
 
 export default GcorboudIcon;

@@ -63,7 +63,7 @@ standalone HTTP server, native Sharp and the patched dependency APIs as the
 non-root runtime user; fixture unit tests do not replace that image smoke.
 
 The existing vendor patcher also copies the exact runtime aliases
-`nanoid@3.3.18` and `ws@8.21.0` into Next 16.4.6's compiled directories, including
+`nanoid@3.3.18` and `ws@8.23.1` into Next 16.4.6's compiled directories, including
 their real source and package metadata. Neither requires additional npm packages;
 nanoid uses built-in crypto and ws supports JavaScript operation without its
 optional native accelerators. Runtime smoke checks their CommonJS APIs as well
@@ -85,7 +85,8 @@ Advisory references: nanoid 3.3.18 fixes
 [CVE-2026-45736](https://github.com/advisories/GHSA-58qx-3vcg-4xpx)
 (affected `>=8.0.0, <8.20.1`) and
 [CVE-2026-48779](https://github.com/advisories/GHSA-96hv-2xvq-fx4p)
-(affected 8.x versions `>=8.0.0, <8.21.0`).
+(affected 8.x versions `>=8.0.0, <8.21.0`). The current `ws@8.23.1` also
+addresses [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr).
 Bundled image-size 1.2.1 remains unchanged: it is already patched according to
 [GHSA-m5qc-5hw7-8vg7](https://github.com/advisories/GHSA-m5qc-5hw7-8vg7), which
 lists the affected 1.x range as `>=1.1.0, <1.2.1`. These are partial fixes, not a claim of

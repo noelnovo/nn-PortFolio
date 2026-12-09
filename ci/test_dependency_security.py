@@ -20,7 +20,7 @@ class RuntimeDependencySecurityTests(unittest.TestCase):
     def test_new_vendor_aliases_are_exact_runtime_packages_with_locked_integrity(self):
         package = json.loads((ROOT / 'package.json').read_text())
         lock = json.loads((ROOT / 'package-lock.json').read_text())
-        for name, version in [('nanoid', '3.3.18'), ('ws', '8.21.0')]:
+        for name, version in [('nanoid', '3.3.18'), ('ws', '8.23.1')]:
             alias = 'next-patched-' + name
             spec = f'npm:{name}@{version}'
             self.assertEqual(package['dependencies'][alias], spec)

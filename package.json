@@ -70,5 +70,16 @@
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.67.0"
   },
-  "overrides": {"fresh": "0.5.2", "debug": "4.4.3"}
+  "overrides": {
+    "fresh": "0.5.2",
+    "debug": "4.4.3",
+    "fast-uri@3": "3.1.6",
+    "svgo@4": "4.1.0",
+    "js-yaml@4": "4.3.2",
+    "brace-expansion@5": "5.0.12",
+    "postcss-selector-parser@7": "7.1.6",
+    "@typescript-eslint/typescript-estree": {"minimatch": "11.0.5"},
+    "test-exclude": {"minimatch": "11.0.5", "glob": "14.0.6"},
+    "cross-spawn@7": "7.1.0"
+  }
 }

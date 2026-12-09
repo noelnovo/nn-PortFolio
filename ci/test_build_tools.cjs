@@ -9,7 +9,7 @@ const {EventEmitter} = require('node:events');
 const smoke = require('./runtime-smoke.cjs');
 
 const roots = [];
-const versions = {picomatch: '4.0.7', semver: '7.8.6', send: '0.19.2', debug: '4.4.3', fresh: '0.5.2', nanoid: '3.3.18', ws: '8.21.0'};
+const versions = {picomatch: '4.0.7', semver: '7.8.6', send: '0.19.2', debug: '4.4.3', fresh: '0.5.2', nanoid: '3.3.18', ws: '8.23.1'};
 const patcherPath = path.join(__dirname, 'patch-next-vendors.mjs');
 const patcher = () => import(pathToFileURL(patcherPath).href);
 const writeJson = (file, value) => fs.writeFileSync(file, JSON.stringify(value));

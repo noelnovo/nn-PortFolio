@@ -25,7 +25,7 @@
     "next-patched-picomatch": "npm:picomatch@4.0.7",
     "next-patched-semver": "npm:semver@7.8.6",
     "next-patched-send": "npm:send@0.19.2",
-    "next-patched-ws": "npm:ws@8.21.0",
+    "next-patched-ws": "npm:ws@8.23.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-icons": "^5.7.0"
@@ -70,5 +70,18 @@
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.67.0"
   },
-  "overrides": {"fresh": "0.5.2", "debug": "4.4.3"}
+  "overrides": {
+    "fresh": "0.5.2",
+    "debug": "4.4.3",
+    "fast-uri@3": "3.1.9",
+    "svgo@4": "4.1.0",
+    "js-yaml@4": "4.3.2",
+    "brace-expansion@1": "1.1.21",
+    "brace-expansion@5": "5.0.12",
+    "postcss-selector-parser@6": "6.1.5",
+    "postcss-selector-parser@7": "7.1.6",
+    "@typescript-eslint/typescript-estree": {"minimatch": "11.0.12"},
+    "test-exclude": {"minimatch": "11.0.12", "glob": "14.0.6"},
+    "cross-spawn@7": "7.1.1"
+  }
 }

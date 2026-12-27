@@ -5,7 +5,7 @@ import {IoClose, IoMenu} from 'react-icons/io5';
 
 import {SectionId} from '../../data/data';
 import {useNavObserver} from '../../hooks/useNavObserver';
-import {Logo, LogoMark} from '../Logo';
+import {Logo, LogoMark} from '../Icon/Icon';
 
 export const headerID = 'headerNav';
 

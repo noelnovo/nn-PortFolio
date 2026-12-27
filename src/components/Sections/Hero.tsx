@@ -4,8 +4,8 @@ import Link from 'next/link';
 import {FC, memo} from 'react';
 
 import {heroData, SectionId} from '../../data/data';
+import {Logo} from '../Icon/Icon';
 import Section from '../Layout/Section';
-import {Logo} from '../Logo';
 import Socials from '../Socials';
 
 const Hero: FC = memo(() => {

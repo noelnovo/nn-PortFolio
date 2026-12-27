@@ -22,7 +22,7 @@ spec:
         - name: harbor-pull-noelnovo
       containers:
         - name: portfolio
-          image: registry.int.downops.win/noelnovo/nn-portfolio:0.1.2-2d1bcae
+          image: registry.int.downops.win/noelnovo/nn-portfolio:0.1.3-97bcb5b
           ports:
             - containerPort: 3000
           env:

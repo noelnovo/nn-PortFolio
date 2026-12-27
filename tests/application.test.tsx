@@ -6,13 +6,14 @@ import Home from '../src/pages/index';
 import Header from '../src/components/Sections/Header';
 import ContactForm from '../src/components/Sections/Contact/ContactForm';
 import TimelineItem from '../src/components/Sections/Resume/TimelineItem';
+import Portfolio from '../src/components/Sections/Portfolio';
 import Resume from '../src/components/Sections/Resume';
 import Base from '../src/components/Base';
 import Section from '../src/components/Layout/Section';
 import useDetectOutsideClick from '../src/hooks/useDetectOutsideClick';
 import useInterval from '../src/hooks/useInterval';
 import {useNavObserver} from '../src/hooks/useNavObserver';
-import {education, experience, SectionId} from '../src/data/data';
+import {education, experience, portfolioItems, SectionId} from '../src/data/data';
 
 vi.mock('next/dynamic', () => ({default: (load: any) => React.lazy(load)}));
 
@@ -38,6 +39,15 @@ describe('preserved portfolio content and components', () => {
     expect(container.querySelector('#contact')).not.toBeNull();
     expect(screen.getByRole('heading', {name:'Projects'})).toBeTruthy();
     expect(screen.getAllByRole('link').some(link => link.getAttribute('href')?.includes('WalletTracker'))).toBe(true);
+  });
+
+  it('opens the website from the project image, or the code when there is no website', () => {
+    render(<Portfolio />);
+    portfolioItems.filter(item => item.image).forEach(({image, links}) => {
+      const target = links.find(link => link.text === 'Website') ?? links.find(link => link.text === 'Code');
+      const link = screen.getByAltText(image!.alt).closest('a');
+      expect(link?.getAttribute('href')).toBe(target?.href);
+    });
   });
 
   it('keeps education detail toggling accessible and section padding behavior', () => {

@@ -252,9 +252,11 @@ describe('event hooks', () => {
 });
 
 const icons = import.meta.glob('../src/components/Icon/*Icon.tsx', {eager:true}) as Record<string,{default:React.ElementType}>;
-it.each(Object.entries(icons))('renders %s with a stable SVG viewBox and paths', (_name, module) => {
+it.each(Object.entries(icons))('renders %s with a stable SVG viewBox and paths', (name, module) => {
   const Icon = module.default;
-  const {container} = render(<Icon><path d="M0 0h1v1z" /></Icon>);
+  const props = name.endsWith('/CustomCarIcon.tsx') ? {title: 'Technology', titleId: 'technology-icon'} : {};
+  const {container} = render(<Icon {...props}><path d="M0 0h1v1z" /></Icon>);
   expect(container.querySelector('svg')?.getAttribute('viewBox')).toBeTruthy();
   expect(container.querySelector('path')).not.toBeNull();
+  if (name.endsWith('/CustomCarIcon.tsx')) expect(container.querySelector('title')?.textContent).toBe('Technology');
 });

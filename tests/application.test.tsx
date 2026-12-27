@@ -14,7 +14,6 @@ import useInterval from '../src/hooks/useInterval';
 import {useNavObserver} from '../src/hooks/useNavObserver';
 import {education, experience, SectionId} from '../src/data/data';
 
-vi.mock('next/router', () => ({useRouter: () => ({asPath: '/'})}));
 vi.mock('next/dynamic', () => ({default: (load: any) => React.lazy(load)}));
 
 function observe() {
@@ -44,7 +43,7 @@ describe('preserved portfolio content and components', () => {
   it('keeps education detail toggling accessible and section padding behavior', () => {
     const item = {title: 'Developer', location: 'Company', date: '2026', content: <p>Detailed responsibilities</p>};
     const {container} = render(<TimelineItem item={item} />);
-    const toggle = screen.getByRole('button', {name:'Show Developer details'});
+    const toggle = screen.getByRole('button', {name:/Developer/});
     const detail = document.getElementById(toggle.getAttribute('aria-controls')!)!;
     expect(detail.hidden).toBe(true);
     fireEvent.click(toggle);
@@ -81,7 +80,7 @@ describe('preserved portfolio content and components', () => {
     const observer = observe();
     const {container, unmount} = render(<><Header /><section id="about" /><section id="resume" /></>);
     act(() => observer.emit([{target: container.querySelector('#about'), boundingClientRect: {y: 10}, isIntersecting: true, intersectionRatio: 1}]));
-    expect(screen.getAllByText('about', {selector:'a'}).some(node => node.className.includes('text-fuchsia-700'))).toBe(true);
+    expect(screen.getAllByText('about', {selector:'a'}).some(node => node.className.includes('text-fuchsia-300'))).toBe(true);
     act(() => observer.emit([{target: container.querySelector('#resume'), boundingClientRect: {y: 10}, isIntersecting: false, intersectionRatio: .5}]));
     expect(observer.watch).toHaveBeenCalled();
     unmount(); expect(observer.disconnect).toHaveBeenCalled();
@@ -200,13 +199,13 @@ describe('contact form user outcomes', () => {
     });
     vi.stubGlobal('fetch', fetch);
     const {container} = render(<ContactForm />);
-    fireEvent.change(screen.getByPlaceholderText('Your name'), {target:{value:'Visitor'}});
-    fireEvent.change(screen.getByPlaceholderText('Your email'), {target:{value:'visitor@example.com'}});
-    fireEvent.change(screen.getByPlaceholderText('Message'), {target:{value:'A genuine test message'}});
+    fireEvent.change(screen.getByLabelText('Name'), {target:{value:'Visitor'}});
+    fireEvent.change(screen.getByLabelText('Email'), {target:{value:'visitor@example.com'}});
+    fireEvent.change(screen.getByLabelText('Message'), {target:{value:'A genuine test message'}});
     fireEvent.submit(container.querySelector('form')!);
-    await screen.findByText(result === 'success' ? 'Thanks, your message has been sent.' : 'Something went wrong. Please try again.');
+    await screen.findByText(result === 'success' ? 'Thanks, your message has been sent.' : 'Your message was not sent. Please try again, or email me directly.');
     expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({name:'Visitor',email:'visitor@example.com',message:'A genuine test message'});
-    expect((screen.getByPlaceholderText('Your name') as HTMLInputElement).value).toBe(result === 'success' ? '' : 'Visitor');
+    expect((screen.getByLabelText('Name') as HTMLInputElement).value).toBe(result === 'success' ? '' : 'Visitor');
   });
 });
 

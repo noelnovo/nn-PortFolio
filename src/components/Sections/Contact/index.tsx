@@ -28,12 +28,9 @@ const Contact: FC = memo(() => {
   return (
     <Section className="bg-neutral-800" sectionId={SectionId.Contact}>
       <div className="flex flex-col gap-y-6">
-        <div className="flex flex-col gap-6 md:flex-row md:items-center">
-          <EnvelopeIcon className="hidden h-16 w-16 text-white md:block" />
-          <h2 className="text-2xl font-bold text-white">{headerText}</h2>
-        </div>
+        <h2 className="text-2xl font-bold text-white">{headerText}</h2>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="order-2 col-span-1 md:order-1 ">
+          <div className="order-2 col-span-1 md:order-1">
             <ContactForm />
           </div>
           <div className="order-1 col-span-1 flex flex-col gap-y-4 md:order-2">
@@ -46,11 +43,12 @@ const Contact: FC = memo(() => {
                     <dd className="flex items-center">
                       <a
                         className={classNames(
-                          '-m-2 flex rounded-md p-2 text-neutral-300 hover:text-fuchsia-700 focus:outline-none focus:ring-2 focus:ring-fuchsia-700',
+                          '-m-2 flex rounded-md p-2 text-neutral-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400',
                           {'hover:text-white': href},
                         )}
                         href={href}
-                        target="_blank">
+                        rel={href?.startsWith('http') ? 'noopener noreferrer' : undefined}
+                        target={href?.startsWith('http') ? '_blank' : undefined}>
                         <Icon aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-neutral-100 sm:h-5 sm:w-5" />
                         <span className="ml-3 text-sm sm:text-base">{text}</span>
                       </a>
@@ -66,5 +64,5 @@ const Contact: FC = memo(() => {
   );
 });
 
-Contact.displayName = 'About';
+Contact.displayName = 'Contact';
 export default Contact;

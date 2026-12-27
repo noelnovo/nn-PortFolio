@@ -15,12 +15,19 @@ const Portfolio: FC = memo(() => (
             <article
               className="flex flex-col gap-5 md:first:col-span-2 md:first:grid md:first:grid-cols-[3fr_2fr] md:first:items-center md:first:gap-8"
               key={item.title}>
-              <Image
-                alt={image.alt}
-                className="aspect-[16/10] w-full rounded-md border border-line object-cover object-top"
-                sizes="(min-width: 768px) 600px, 100vw"
-                src={image.src}
-              />
+              <a
+                aria-label={item.links[0].label}
+                className="block rounded-md border border-line hover:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                href={item.links[0].href}
+                rel="noopener noreferrer"
+                target="_blank">
+                <Image
+                  alt={image.alt}
+                  className="aspect-[16/10] w-full rounded-md object-cover object-top"
+                  sizes="(min-width: 768px) 600px, 100vw"
+                  src={image.src}
+                />
+              </a>
               <Details item={item} />
             </article>
           ),

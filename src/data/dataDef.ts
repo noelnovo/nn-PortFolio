@@ -65,6 +65,7 @@ export interface PortfolioItem {
   description: string;
   tech: string;
   image?: {src: StaticImageData; alt: string};
+  /** Website first, then code. The project image opens the first link. */
   links: {text: string; label: string; href: string}[];
 }
 

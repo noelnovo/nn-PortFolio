@@ -44,8 +44,8 @@ const Hero: FC = memo(() => {
             alt="Noel Novo"
             className="aspect-square w-full max-w-xs rounded-md object-cover object-top md:aspect-[4/5] md:max-w-none"
             priority
-            sizes="(min-width: 1024px) 384px, 320px"
             src={aboutData.profileImageSrc}
+            unoptimized
           />
         </div>
       </div>

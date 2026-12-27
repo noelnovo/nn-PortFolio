@@ -5,6 +5,7 @@ import {IoClose, IoMenu} from 'react-icons/io5';
 
 import {SectionId} from '../../data/data';
 import {useNavObserver} from '../../hooks/useNavObserver';
+import {Logo, LogoMark} from '../Icon/Icon';
 
 export const headerID = 'headerNav';
 
@@ -36,6 +37,13 @@ const DesktopNav: FC<{navSections: SectionId[]; currentSection: SectionId | null
     const inactiveClass = classNames(baseClass, 'text-neutral-100');
     return (
       <header className="fixed top-0 z-50 hidden w-full bg-neutral-900/90 p-4 backdrop-blur sm:block" id={headerID}>
+        <Link
+          aria-label="Noel Novo, back to top"
+          className="absolute inset-y-0 left-4 flex items-center rounded-sm px-2 text-fuchsia-300 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400"
+          href={`/#${SectionId.Hero}`}>
+          <LogoMark className="h-6 w-6 lg:hidden" />
+          <Logo className="hidden h-6 w-auto lg:block" />
+        </Link>
         <nav aria-label="Main navigation" className="flex justify-center gap-x-8">
           {navSections.map(section => (
             <NavItem

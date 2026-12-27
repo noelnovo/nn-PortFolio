@@ -14,13 +14,14 @@ export default function Document() {
           - https://github.com/facebook/react/issues/11538
           - https://bugs.chromium.org/p/chromium/issues/detail?id=872770 */}
         <meta content="notranslate" name="google" />
-        <link href="/favicon.ico?v=2" rel="icon" sizes="32x32" />
-        <link href="/icon.svg?v=2" rel="icon" type="image/svg+xml" />
-        <link href="/apple-touch-icon.png?v=2" rel="apple-touch-icon" />
-        <link href="/site.webmanifest?v=2" rel="manifest" />
-        <meta content="#17101A" name="theme-color" />
+        <link as="font" crossOrigin="anonymous" href="/fonts/ibm-plex-sans-400.woff2" rel="preload" type="font/woff2" />
+        <link href="/favicon.ico?v=4" rel="icon" sizes="32x32" />
+        <link href="/icon.svg?v=4" rel="icon" type="image/svg+xml" />
+        <link href="/apple-touch-icon.png?v=4" rel="apple-touch-icon" />
+        <link href="/site.webmanifest?v=4" rel="manifest" />
+        <meta content="#131114" name="theme-color" />
       </Head>
-      <body className="bg-black">
+      <body className="bg-ink">
         <Main />
         <NextScript />
       </body>

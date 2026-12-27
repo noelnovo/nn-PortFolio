@@ -1,3 +1,4 @@
+import type {StaticImageData} from 'next/image';
 import {FC, ForwardRefExoticComponent, JSX, SVGProps} from 'react';
 
 import {IconProps} from '../components/Icon/Icon';
@@ -31,14 +32,13 @@ interface HeroActionItem {
   rel?: string;
   text: string;
   primary?: boolean;
-  Icon?: ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, 'ref'>>;
 }
 
 /**
  * About section
  */
 export interface About {
-  profileImageSrc?: string;
+  profileImageSrc: StaticImageData;
   description: string;
   aboutItems: AboutItem[];
 }
@@ -46,7 +46,6 @@ export interface About {
 export interface AboutItem {
   label: string;
   text: string;
-  Icon?: ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, 'ref'>>;
 }
 
 /**
@@ -63,9 +62,10 @@ export interface Stat {
  */
 export interface PortfolioItem {
   title: string;
-  description: string | JSX.Element;
-  url: string;
-  Icon: FC<IconProps>;
+  description: string;
+  tech: string;
+  image?: {src: StaticImageData; alt: string};
+  links: {text: string; label: string; href: string}[];
 }
 
 /**
@@ -103,11 +103,6 @@ export interface ContactItem {
   type: ContactType;
   text: string;
   href?: string;
-}
-
-export interface ContactValue {
-  Icon: FC<IconProps> | ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, 'ref'>>;
-  srLabel: string;
 }
 
 /**

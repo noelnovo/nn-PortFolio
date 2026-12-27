@@ -16,7 +16,7 @@ const Page: NextPage<PropsWithChildren<HomepageMeta>> = memo(({children, title, 
         <meta content={title} key="og:title" property="og:title" />
         <meta content={description} key="og:description" property="og:description" />
         <meta content={SITE_URL} key="og:url" property="og:url" />
-        <meta content={`${SITE_URL}/opengraph-image.png?v=2`} key="og:image" property="og:image" />
+        <meta content={`${SITE_URL}/opengraph-image.png?v=4`} key="og:image" property="og:image" />
         <meta content="1200" key="og:image:width" property="og:image:width" />
         <meta content="630" key="og:image:height" property="og:image:height" />
         <meta content="Noel Novo, software developer in Barcelona" key="og:image:alt" property="og:image:alt" />

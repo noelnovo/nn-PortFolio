@@ -1,8 +1,9 @@
 // Modules
 
 declare module '*.jpg' {
-  const value: string;
-  export default value;
+  const content: import('next/image').StaticImageData;
+
+  export default content;
 }
 declare module '*.webp' {
   const value: string;

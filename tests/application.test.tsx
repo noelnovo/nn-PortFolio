@@ -36,7 +36,7 @@ describe('preserved portfolio content and components', () => {
     expect(container.querySelector('#resume')).not.toBeNull();
     expect(container.querySelector('#portfolio')).not.toBeNull();
     expect(container.querySelector('#contact')).not.toBeNull();
-    expect(screen.getByText('Some of my work')).toBeTruthy();
+    expect(screen.getByRole('heading', {name:'Projects'})).toBeTruthy();
     expect(screen.getAllByRole('link').some(link => link.getAttribute('href')?.includes('WalletTracker'))).toBe(true);
   });
 
@@ -86,7 +86,7 @@ describe('preserved portfolio content and components', () => {
     const observer = observe();
     const {container, unmount} = render(<><Header /><section id="about" /><section id="resume" /></>);
     act(() => observer.emit([{target: container.querySelector('#about'), boundingClientRect: {y: 10}, isIntersecting: true, intersectionRatio: 1}]));
-    expect(screen.getAllByText('about', {selector:'a'}).some(node => node.className.includes('text-fuchsia-300'))).toBe(true);
+    expect(screen.getAllByText('About', {selector:'a'}).some(node => node.className.includes('decoration-accent'))).toBe(true);
     act(() => observer.emit([{target: container.querySelector('#resume'), boundingClientRect: {y: 10}, isIntersecting: false, intersectionRatio: .5}]));
     expect(observer.watch).toHaveBeenCalled();
     unmount(); expect(observer.disconnect).toHaveBeenCalled();

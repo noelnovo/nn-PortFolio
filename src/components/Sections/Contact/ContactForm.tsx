@@ -44,14 +44,14 @@ const ContactForm: FC = memo(() => {
   );
 
   const inputClasses =
-    'w-full rounded-md border border-neutral-500 bg-neutral-700 text-base text-neutral-100 focus:border-fuchsia-400 focus:outline-none focus:ring-2 focus:ring-fuchsia-400';
+    'w-full rounded-md border border-[#7a7281] bg-surface text-base text-paper focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent';
 
   const busy = status === 'sending';
 
   return (
     <form className="grid min-h-[320px] grid-cols-1 gap-y-6" method="POST" onSubmit={handleSendMessage}>
       <div className="flex flex-col gap-y-2">
-        <label className="text-sm font-medium text-neutral-100" htmlFor="contact-name">
+        <label className="font-semibold text-paper" htmlFor="contact-name">
           Name
         </label>
         <input
@@ -66,7 +66,7 @@ const ContactForm: FC = memo(() => {
         />
       </div>
       <div className="flex flex-col gap-y-2">
-        <label className="text-sm font-medium text-neutral-100" htmlFor="contact-email">
+        <label className="font-semibold text-paper" htmlFor="contact-email">
           Email
         </label>
         <input
@@ -81,7 +81,7 @@ const ContactForm: FC = memo(() => {
         />
       </div>
       <div className="flex flex-col gap-y-2">
-        <label className="text-sm font-medium text-neutral-100" htmlFor="contact-message">
+        <label className="font-semibold text-paper" htmlFor="contact-message">
           Message
         </label>
         <textarea
@@ -96,13 +96,13 @@ const ContactForm: FC = memo(() => {
         />
       </div>
       <button
-        className="w-max rounded-full border-2 border-fuchsia-400 bg-neutral-900 px-4 py-2 text-sm font-medium text-white shadow-md outline-none hover:bg-neutral-700 focus:ring-2 focus:ring-fuchsia-400 focus:ring-offset-2 focus:ring-offset-neutral-800 disabled:opacity-60"
+        className="w-max rounded-md border border-accent bg-accent px-5 py-2.5 font-semibold text-ink hover:border-paper hover:bg-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink disabled:opacity-60"
         disabled={busy}
         type="submit">
-        {busy ? 'Sending…' : 'Send message'}
+        {busy ? 'Sending...' : 'Send message'}
       </button>
-      <p aria-live="polite" className="min-h-10 text-sm" role="status">
-        {status === 'sent' && <span className="text-fuchsia-300">Thanks, your message has been sent.</span>}
+      <p aria-live="polite" className="min-h-12" role="status">
+        {status === 'sent' && <span className="text-paper">Thanks, your message has been sent.</span>}
         {status === 'error' && (
           <span className="text-red-300">Your message was not sent. Please try again, or email me directly.</span>
         )}

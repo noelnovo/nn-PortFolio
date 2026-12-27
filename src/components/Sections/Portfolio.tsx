@@ -12,11 +12,13 @@ const Portfolio: FC = memo(() => (
       {portfolioItems.map(
         ({image, ...item}) =>
           image && (
-            <article key={item.title}>
+            <article
+              className="flex flex-col gap-5 md:first:col-span-2 md:first:grid md:first:grid-cols-[3fr_2fr] md:first:items-center md:first:gap-8"
+              key={item.title}>
               <Image
                 alt={image.alt}
-                className="mb-5 aspect-[16/10] w-full rounded-md border border-line object-cover object-top"
-                sizes="(min-width: 768px) 480px, 100vw"
+                className="aspect-[16/10] w-full rounded-md border border-line object-cover object-top"
+                sizes="(min-width: 768px) 600px, 100vw"
                 src={image.src}
               />
               <Details item={item} />

@@ -1,6 +1,7 @@
 import GithubIcon from '../components/Icon/GithubIcon';
 import InstagramIcon from '../components/Icon/InstagramIcon';
 import LinkedInIcon from '../components/Icon/LinkedInIcon';
+import cliphistoryImage from '../images/portfolio/cliphistory.jpg';
 import gcorboudImage from '../images/portfolio/gcorboud.jpg';
 import plusboardImage from '../images/portfolio/plusboard.jpg';
 import profilepic from '../images/portfolio/profile.jpg';
@@ -78,6 +79,17 @@ export const aboutData: About = {
  * Portfolio section
  */
 export const portfolioItems: PortfolioItem[] = [
+  {
+    title: 'cliphistory',
+    description:
+      'Clipboard history for Linux, with text and images. Press a shortcut, type a few letters and paste what you copied earlier.',
+    tech: 'Rust, SQLite, Wayland, X11',
+    image: {src: cliphistoryImage, alt: 'cliphistory website: You copied it this morning. Paste it now.'},
+    links: [
+      {text: 'Website', label: 'cliphistory website', href: 'https://cliphistory.noelnovo.dev'},
+      {text: 'Code', label: 'cliphistory code', href: 'https://github.com/noelnovo/cliphistory'},
+    ],
+  },
   {
     title: 'Plusboard',
     description:

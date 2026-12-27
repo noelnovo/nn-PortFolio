@@ -103,8 +103,8 @@ export const portfolioItems: PortfolioItem[] = [
       <>
         <span className="font-bold">A DevOps-first backend with a DevSecOps touch.</span>
         <br />
-        Jenkins, GitHub Workflows, Terraform, Docker, Cloudflare CDN, SonarQube and Dependency Track keep it built,
-        scanned and deployed to Proxmox — with its own Android client.
+        A Rust API with its own Android client. GitLab CI, SonarQube and Dependency-Track test and scan it, and Argo CD
+        deploys it to Kubernetes.
       </>
     ),
     url: 'https://github.com/noelnovo/WalletTrackerBackend/',
@@ -117,15 +117,15 @@ export const portfolioItems: PortfolioItem[] = [
     Icon: DotNetIcon,
   },
   {
-    title: 'ClipShare Server',
+    title: 'Plusboard Server',
     description: 'Clipboard sharing daemon for your LAN, written in Go.',
-    url: 'https://github.com/noelnovo/clipshare_server',
+    url: 'https://github.com/noelnovo/plusboard_server',
     Icon: GoIcon,
   },
   {
-    title: 'ClipShare Android',
-    description: 'Android companion for ClipShare, keeps your clipboard in sync across devices on your LAN.',
-    url: 'https://github.com/noelnovo/clipshare_android',
+    title: 'Plusboard Android',
+    description: 'Android companion for Plusboard, keeps your clipboard in sync across devices on your LAN.',
+    url: 'https://github.com/noelnovo/plusboard_android',
     Icon: AndroidIcon,
   },
   {

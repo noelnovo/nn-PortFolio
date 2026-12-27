@@ -12,7 +12,7 @@ const Hero: FC = memo(() => {
 
   return (
     <Section noPadding sectionId={SectionId.Hero}>
-      <LogoMark className="absolute left-4 top-[max(1rem,env(safe-area-inset-top))] h-9 w-9 sm:hidden" />
+      <LogoMark className="absolute left-4 top-[max(1rem,env(safe-area-inset-top))] h-9 w-auto sm:hidden" />
       <div className="px-4 pb-16 pt-24 sm:pt-28 md:pb-20 lg:px-8">
         <div className="mx-auto grid max-w-screen-lg items-center gap-10 md:grid-cols-[1fr_20rem] lg:grid-cols-[1fr_24rem] lg:gap-20">
           <div className="flex flex-col gap-y-8">

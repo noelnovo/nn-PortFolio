@@ -19,10 +19,8 @@ const Icon: FC<IconProps> = memo(({children, className, svgRef, transform, ...pr
   </svg>
 ));
 
-// A git graph that reads as an N: the dev line, the main line and the merge between them.
-const MARK =
-  'M7 1A6 6 0 1 0 7 13A6 6 0 1 0 7 1ZM7 4.8A2.2 2.2 0 1 1 7 9.2A2.2 2.2 0 1 1 7 4.8ZM25 19A6 6 0 1 0 25 31A6 6 0 1 0 25 19ZM25 22.8A2.2 2.2 0 1 1 25 27.2A2.2 2.2 0 1 1 25 22.8Z';
-const LINES = 'M7 30.5V12.5M25 19.5V1.5M10.9 10.9L21.1 21.1';
+// An N made of three blades, cut at 45 degrees. The favicon uses the same shape without the cuts.
+const MARK = 'M4 1L28 25V31L4 7ZM4 10.5L10 16.5V25L4 31ZM28 21.5L22 15.5V7L28 1Z';
 
 // Outlines of IBM Plex Sans Bold (SIL Open Font License).
 const NAME =
@@ -30,22 +28,16 @@ const NAME =
 
 /** The mark followed by the name. Decorative: name the link or heading around it. */
 export const Logo: FC<IconProps> = memo(({className}) => (
-  <svg aria-hidden="true" className={className} fill="currentColor" viewBox="0 0 177 32">
-    <g className="fill-accent stroke-accent">
-      <path d={MARK} fillRule="evenodd" stroke="none" />
-      <path d={LINES} strokeWidth="4.8" />
-    </g>
+  <svg aria-hidden="true" className={className} fill="currentColor" viewBox="4 0 173 32">
+    <path className="fill-accent" d={MARK} />
     <path d={NAME} />
   </svg>
 ));
 
 /** The mark alone, for places that already show the name. */
 export const LogoMark: FC<IconProps> = memo(({className}) => (
-  <svg aria-hidden="true" className={className} viewBox="0 0 32 32">
-    <g className="fill-accent stroke-accent">
-      <path d={MARK} fillRule="evenodd" stroke="none" />
-      <path d={LINES} strokeWidth="4.8" />
-    </g>
+  <svg aria-hidden="true" className={className} viewBox="4 0 24 32">
+    <path className="fill-accent" d={MARK} />
   </svg>
 ));
 

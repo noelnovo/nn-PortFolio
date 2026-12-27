@@ -16,12 +16,19 @@ const Home: FC = memo(() => {
   const {title, description} = homePageMeta;
   return (
     <Page description={description} title={title}>
+      <a
+        className="sr-only z-[60] rounded-md bg-white font-bold text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:px-4 focus:py-2"
+        href="#about">
+        Skip to content
+      </a>
       <Header />
-      <Hero />
-      <About />
-      <Resume />
-      <Portfolio />
-      <Contact />
+      <main>
+        <Hero />
+        <About />
+        <Resume />
+        <Portfolio />
+        <Contact />
+      </main>
       <Footer />
     </Page>
   );

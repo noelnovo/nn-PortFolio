@@ -26,29 +26,32 @@ const TimelineItem: FC<{item: TimelineItemData; alwaysVisible?: boolean}> = memo
     );
   }
   return (
-    <div className="pb-8 text-center last:pb-0 md:text-left">
-      <div className="flex flex-col pb-4">
-        <h2 className="text-xl font-bold">{location}</h2>
-        <div className="flex items-center justify-center gap-x-2 md:justify-start">
-          <span className="flex-1 text-sm font-medium italic sm:flex-none">{title}</span>
-          <span>•</span>
-          <span className="flex-1 text-sm sm:flex-none">{date}</span>
-        </div>
-      </div>
-      <button
-        aria-controls={contentId}
-        aria-expanded={isOpen}
-        aria-label={`${isOpen ? 'Hide' : 'Show'} ${title} details`}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-neutral-400 bg-white text-neutral-900 hover:bg-neutral-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-fuchsia-700"
-        onClick={() => setIsOpen(open => !open)}
-        type="button">
-        <MdExpandLess
-          aria-hidden="true"
-          className="h-6 w-6"
-          style={{transform: isOpen ? 'rotate(0)' : 'rotate(-180deg)'}}
-        />
-      </button>
-      <div className="mt-2" hidden={!isOpen} id={contentId}>
+    <div className="border-b border-neutral-300 last:border-b-0">
+      <h3>
+        <button
+          aria-controls={contentId}
+          aria-expanded={isOpen}
+          className="flex w-full items-center gap-4 rounded-md px-2 py-4 text-left hover:bg-neutral-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-700"
+          onClick={() => setIsOpen(open => !open)}
+          type="button">
+          <span className="flex min-w-0 flex-1 flex-col gap-1 lg:flex-row lg:items-baseline lg:justify-between lg:gap-6">
+            <span className="min-w-0">
+              <span className="block text-xl font-bold leading-snug text-neutral-900">{title}</span>
+              <span className="mt-1 block font-medium text-fuchsia-800">{location}</span>
+            </span>
+            <span className="shrink-0 text-sm leading-6 text-neutral-600">{date}</span>
+          </span>
+          <MdExpandLess
+            aria-hidden="true"
+            className="h-6 w-6 shrink-0 text-neutral-900"
+            style={{transform: isOpen ? 'rotate(0)' : 'rotate(-180deg)'}}
+          />
+        </button>
+      </h3>
+      <div
+        className="max-w-prose px-2 pb-6 pt-2 text-base leading-7 text-neutral-700 [&_li+li]:mt-3"
+        hidden={!isOpen}
+        id={contentId}>
         {content}
       </div>
     </div>

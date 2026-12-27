@@ -23,6 +23,7 @@ it('keeps the document language, encoding, no-translate directive and Next boots
   expect(html).toContain('charSet="utf-8"');
   expect(html).toContain('content="notranslate"');
   expect(html).toContain('href="/icon.svg"'); expect(html).toContain('href="/favicon.ico"');
+  expect(html).toContain('href="/fonts/figtree-latin.woff2"');
   expect(html).toContain('application-root'); expect(html).toContain('next-scripts');
 });
 

@@ -14,6 +14,7 @@ export default function Document() {
           - https://github.com/facebook/react/issues/11538
           - https://bugs.chromium.org/p/chromium/issues/detail?id=872770 */}
         <meta content="notranslate" name="google" />
+        <link as="font" crossOrigin="anonymous" href="/fonts/figtree-latin.woff2" rel="preload" type="font/woff2" />
         <link href="/favicon.ico" rel="icon" sizes="32x32" />
         <link href="/icon.svg" rel="icon" type="image/svg+xml" />
         <link href="/apple-touch-icon.png" rel="apple-touch-icon" />

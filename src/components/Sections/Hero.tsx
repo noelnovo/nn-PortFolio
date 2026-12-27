@@ -17,7 +17,7 @@ const Hero: FC = memo(() => {
         <Logo className="absolute left-4 top-[max(1.25rem,env(safe-area-inset-top))] h-6 w-auto text-fuchsia-300 sm:hidden" />
         <div className="z-10 max-w-3xl px-4">
           <div className="flex flex-col items-center gap-y-6 text-center">
-            <h1 className="text-4xl font-bold text-white sm:text-5xl lg:text-7xl">{name}</h1>
+            <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-7xl">{name}</h1>
             {description}
             <div className="flex gap-x-4 text-neutral-100">
               <Socials />

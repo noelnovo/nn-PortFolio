@@ -5,6 +5,7 @@ import {FC, memo} from 'react';
 
 import {heroData, SectionId} from '../../data/data';
 import Section from '../Layout/Section';
+import {Logo} from '../Logo';
 import Socials from '../Socials';
 
 const Hero: FC = memo(() => {
@@ -13,6 +14,7 @@ const Hero: FC = memo(() => {
   return (
     <Section noPadding sectionId={SectionId.Hero}>
       <div className="relative flex min-h-[100svh] w-full items-center justify-center bg-gradient-to-br from-black to-fuchsia-700 py-20">
+        <Logo className="absolute left-4 top-[max(1.25rem,env(safe-area-inset-top))] h-6 w-auto text-fuchsia-300 sm:hidden" />
         <div className="z-10 max-w-3xl px-4">
           <div className="flex flex-col items-center gap-y-6 text-center">
             <h1 className="text-4xl font-bold text-white sm:text-5xl lg:text-7xl">{name}</h1>

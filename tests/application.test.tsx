@@ -76,6 +76,12 @@ describe('preserved portfolio content and components', () => {
     expect(screen.getAllByRole('button')).toHaveLength(education.length);
   });
 
+  it('links the header logo back to the hero section', () => {
+    observe();
+    render(<Header />);
+    expect(screen.getByRole('link', {name:'Noel Novo, back to top'}).getAttribute('href')).toBe('/#hero');
+  });
+
   it('updates active navigation on visibility and disconnects on cleanup', () => {
     const observer = observe();
     const {container, unmount} = render(<><Header /><section id="about" /><section id="resume" /></>);

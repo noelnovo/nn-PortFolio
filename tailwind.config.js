@@ -5,7 +5,15 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        yellow: '#efc603',
+        ink: '#131114',
+        surface: '#1d1a20',
+        line: '#38323d',
+        paper: '#eeeaf0',
+        muted: '#b0a8b6',
+        accent: '#e879f9',
+      },
+      fontFamily: {
+        sans: ['"IBM Plex Sans"', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
       },
       keyframes: {
         typing: {

@@ -5,13 +5,20 @@ import {IoClose, IoMenu} from 'react-icons/io5';
 
 import {SectionId} from '../../data/data';
 import {useNavObserver} from '../../hooks/useNavObserver';
-import {Logo, LogoMark} from '../Icon/Icon';
+import {Logo} from '../Icon/Icon';
 
 export const headerID = 'headerNav';
 
+const LABELS: Partial<Record<SectionId, string>> = {
+  [SectionId.About]: 'About',
+  [SectionId.Contact]: 'Contact',
+  [SectionId.Portfolio]: 'Projects',
+  [SectionId.Resume]: 'Experience',
+};
+
 const Header: FC = memo(() => {
   const [currentSection, setCurrentSection] = useState<SectionId | null>(null);
-  const navSections = useMemo(() => [SectionId.About, SectionId.Resume, SectionId.Portfolio, SectionId.Contact], []);
+  const navSections = useMemo(() => [SectionId.Portfolio, SectionId.Resume, SectionId.About, SectionId.Contact], []);
 
   const intersectionHandler = useCallback((section: SectionId | null) => {
     if (section) {
@@ -32,29 +39,35 @@ const Header: FC = memo(() => {
 const DesktopNav: FC<{navSections: SectionId[]; currentSection: SectionId | null}> = memo(
   ({navSections, currentSection}) => {
     const baseClass =
-      '-m-1.5 p-1.5 rounded-sm font-bold first-letter:uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400 sm:hover:text-fuchsia-300';
-    const activeClass = classNames(baseClass, 'text-fuchsia-300');
-    const inactiveClass = classNames(baseClass, 'text-neutral-100');
+      'rounded-md px-2 py-1 underline-offset-8 hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+    const activeClass = classNames(baseClass, 'text-paper underline decoration-accent decoration-2');
+    const inactiveClass = classNames(baseClass, 'text-muted');
     return (
-      <header className="fixed top-0 z-50 hidden w-full bg-neutral-900/90 p-4 backdrop-blur sm:block" id={headerID}>
-        <Link
-          aria-label="Noel Novo, back to top"
-          className="absolute inset-y-0 left-4 flex items-center rounded-sm px-2 text-fuchsia-300 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400"
-          href={`/#${SectionId.Hero}`}>
-          <LogoMark className="h-6 w-6 lg:hidden" />
-          <Logo className="hidden h-6 w-auto lg:block" />
-        </Link>
-        <nav aria-label="Main navigation" className="flex justify-center gap-x-8">
-          {navSections.map(section => (
-            <NavItem
-              activeClass={activeClass}
-              current={section === currentSection}
-              inactiveClass={inactiveClass}
-              key={section}
-              section={section}
-            />
-          ))}
-        </nav>
+      <header
+        className="fixed top-0 z-50 hidden w-full border-b border-line bg-ink px-4 sm:block lg:px-8"
+        id={headerID}>
+        <div className="mx-auto flex h-16 max-w-screen-lg items-center justify-between">
+          <Link
+            aria-label="Noel Novo, back to top"
+            className="rounded-md text-paper hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-ink"
+            href={`/#${SectionId.Hero}`}>
+            <Logo className="h-7 w-auto" />
+          </Link>
+          <nav aria-label="Main navigation" className="flex gap-x-2 lg:gap-x-4">
+            {navSections.map(section => (
+              <NavItem
+                activeClass={activeClass}
+                current={section === currentSection}
+                inactiveClass={inactiveClass}
+                key={section}
+                section={section}
+              />
+            ))}
+            <a className={inactiveClass} href="https://blog.noelnovo.dev">
+              Blog
+            </a>
+          </nav>
+        </div>
       </header>
     );
   },
@@ -129,16 +142,16 @@ const MobileNav: FC<{navSections: SectionId[]; currentSection: SectionId | null}
     }, []);
 
     const baseClass =
-      'flex min-h-11 items-center px-4 py-3 rounded-md first-letter:uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-500';
-    const activeClass = classNames(baseClass, 'bg-neutral-900 text-white font-bold');
-    const inactiveClass = classNames(baseClass, 'text-neutral-200 font-medium');
+      'flex min-h-11 items-center px-4 py-3 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+    const activeClass = classNames(baseClass, 'bg-ink text-paper font-semibold');
+    const inactiveClass = classNames(baseClass, 'text-paper');
     return (
       <div className="fixed right-2 top-[max(0.5rem,env(safe-area-inset-top))] z-50 sm:hidden" ref={navigationRef}>
         <button
           aria-controls="mobile-navigation"
           aria-expanded={isOpen}
           aria-label={isOpen ? 'Close navigation' : 'Open navigation'}
-          className="ml-auto flex h-12 w-12 items-center justify-center rounded-md bg-fuchsia-900 text-white ring-offset-gray-800/60 hover:bg-fuchsia-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-500 focus-visible:ring-offset-2"
+          className="ml-auto flex h-12 w-12 items-center justify-center rounded-md border border-line bg-surface text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           onClick={() => setIsOpen(open => !open)}
           ref={toggleRef}
           type="button">
@@ -150,7 +163,7 @@ const MobileNav: FC<{navSections: SectionId[]; currentSection: SectionId | null}
         </button>
         <nav
           aria-label="Mobile navigation"
-          className="mt-2 max-h-[calc(100dvh-5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] w-64 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-lg border border-neutral-700 bg-neutral-900 p-2 shadow-lg"
+          className="mt-2 max-h-[calc(100dvh-5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] w-64 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-md border border-line bg-surface p-2"
           hidden={!isOpen}
           id="mobile-navigation">
           {navSections.map(section => (
@@ -163,6 +176,9 @@ const MobileNav: FC<{navSections: SectionId[]; currentSection: SectionId | null}
               section={section}
             />
           ))}
+          <a className={inactiveClass} href="https://blog.noelnovo.dev">
+            Blog
+          </a>
         </nav>
       </div>
     );
@@ -170,7 +186,7 @@ const MobileNav: FC<{navSections: SectionId[]; currentSection: SectionId | null}
 );
 
 const NavItem: FC<{
-  section: string;
+  section: SectionId;
   current: boolean;
   activeClass: string;
   inactiveClass: string;
@@ -183,7 +199,7 @@ const NavItem: FC<{
       href={`/#${section}`}
       key={section}
       onClick={onClick}>
-      {section}
+      {LABELS[section]}
     </Link>
   );
 });

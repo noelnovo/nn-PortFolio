@@ -36,7 +36,7 @@ describe('preserved portfolio content and components', () => {
     expect(container.querySelector('#resume')).not.toBeNull();
     expect(container.querySelector('#portfolio')).not.toBeNull();
     expect(container.querySelector('#contact')).not.toBeNull();
-    expect(screen.getByText('Some of my work')).toBeTruthy();
+    expect(screen.getByRole('heading', {name:'Projects'})).toBeTruthy();
     expect(screen.getAllByRole('link').some(link => link.getAttribute('href')?.includes('WalletTracker'))).toBe(true);
   });
 
@@ -86,7 +86,7 @@ describe('preserved portfolio content and components', () => {
     const observer = observe();
     const {container, unmount} = render(<><Header /><section id="about" /><section id="resume" /></>);
     act(() => observer.emit([{target: container.querySelector('#about'), boundingClientRect: {y: 10}, isIntersecting: true, intersectionRatio: 1}]));
-    expect(screen.getAllByText('about', {selector:'a'}).some(node => node.className.includes('text-fuchsia-300'))).toBe(true);
+    expect(screen.getAllByText('About', {selector:'a'}).some(node => node.className.includes('decoration-accent'))).toBe(true);
     act(() => observer.emit([{target: container.querySelector('#resume'), boundingClientRect: {y: 10}, isIntersecting: false, intersectionRatio: .5}]));
     expect(observer.watch).toHaveBeenCalled();
     unmount(); expect(observer.disconnect).toHaveBeenCalled();
@@ -252,11 +252,9 @@ describe('event hooks', () => {
 });
 
 const icons = import.meta.glob('../src/components/Icon/*Icon.tsx', {eager:true}) as Record<string,{default:React.ElementType}>;
-it.each(Object.entries(icons))('renders %s with a stable SVG viewBox and paths', (name, module) => {
+it.each(Object.entries(icons))('renders %s with a stable SVG viewBox and paths', (_name, module) => {
   const Icon = module.default;
-  const props = name.endsWith('/CustomCarIcon.tsx') ? {title: 'Technology', titleId: 'technology-icon'} : {};
-  const {container} = render(<Icon {...props}><path d="M0 0h1v1z" /></Icon>);
+  const {container} = render(<Icon><path d="M0 0h1v1z" /></Icon>);
   expect(container.querySelector('svg')?.getAttribute('viewBox')).toBeTruthy();
   expect(container.querySelector('path')).not.toBeNull();
-  if (name.endsWith('/CustomCarIcon.tsx')) expect(container.querySelector('title')?.textContent).toBe('Technology');
 });

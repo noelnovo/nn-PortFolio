@@ -17,16 +17,16 @@ const Home: FC = memo(() => {
   return (
     <Page description={description} title={title}>
       <a
-        className="sr-only z-[60] rounded-md bg-white font-bold text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:px-4 focus:py-2"
-        href="#about">
+        className="sr-only z-[60] rounded-md bg-paper font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:px-4 focus:py-2"
+        href="#portfolio">
         Skip to content
       </a>
       <Header />
       <main>
         <Hero />
-        <About />
-        <Resume />
         <Portfolio />
+        <Resume />
+        <About />
         <Contact />
       </main>
       <Footer />

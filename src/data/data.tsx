@@ -1,15 +1,8 @@
-import {ArrowDownTrayIcon, CalendarIcon, FlagIcon, MapPinIcon, SparklesIcon} from '@heroicons/react/24/outline';
-
-import AndroidIcon from '../components/Icon/AndroidIcon';
-import CustomCarIcon from '../components/Icon/CustomCarIcon';
-import DotNetIcon from '../components/Icon/DotNetIcon';
-import GcorboudIcon from '../components/Icon/GcorboudIcon';
 import GithubIcon from '../components/Icon/GithubIcon';
-import GoIcon from '../components/Icon/GoIcon';
 import InstagramIcon from '../components/Icon/InstagramIcon';
 import LinkedInIcon from '../components/Icon/LinkedInIcon';
-import PythonIcon from '../components/Icon/PythonIcon';
-import TypeScriptIcon from '../components/Icon/TypeScriptIcon';
+import gcorboudImage from '../images/portfolio/gcorboud.jpg';
+import plusboardImage from '../images/portfolio/plusboard.jpg';
 import profilepic from '../images/portfolio/profile.jpg';
 import {About, ContactSection, ContactType, Hero, HomepageMeta, PortfolioItem, Social, TimelineItem} from './dataDef';
 
@@ -17,7 +10,7 @@ import {About, ContactSection, ContactType, Hero, HomepageMeta, PortfolioItem, S
  * Page meta data
  */
 export const homePageMeta: HomepageMeta = {
-  title: 'Noel Novo',
+  title: 'Noel Novo, software developer in Barcelona',
   description:
     'Noel Novo is a software developer in Barcelona working on healthcare platforms, with an interest in DevOps, automation and cybersecurity.',
 };
@@ -43,22 +36,11 @@ export const heroData: Hero = {
   name: `Noel Novo`,
   description: (
     <>
-      <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
-        I'm a <strong className="text-stone-100">Software Developer</strong>, currently working at{' '}
-        <strong className="text-stone-100">ERNI Consulting</strong>.
+      <p>
+        Software developer in Barcelona. At ERNI Consulting I connect laboratory and hospital instruments to the
+        software that uses their data.
       </p>
-      <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
-        Beyond my day-to-day work, I build projects like{' '}
-        <a
-          className="text-stone-100 underline decoration-fuchsia-400 underline-offset-2 hover:text-fuchsia-300"
-          href="https://github.com/noelnovo/WalletTrackerBackend"
-          rel="noopener noreferrer"
-          target="_blank">
-          Wallet Tracker
-        </a>{' '}
-        to explore new technologies, with a particular interest in DevOps, automation, cybersecurity, and the journey
-        from code to production.
-      </p>
+      <p>Outside work I build and run my own projects, from code to production.</p>
     </>
   ),
   actions: [
@@ -68,7 +50,6 @@ export const heroData: Hero = {
       rel: 'noopener noreferrer',
       text: 'Resume',
       primary: true,
-      Icon: ArrowDownTrayIcon,
     },
     {
       href: `#${SectionId.Contact}`,
@@ -85,11 +66,11 @@ export const aboutData: About = {
   profileImageSrc: profilepic,
   description: `At ERNI Consulting, I develop a configurable platform that connects laboratory and hospital instruments across the pharmaceutical and healthcare sectors, collecting and processing their data through standards such as HL7, ASTM, and POCT1-A.\n\nBeyond software development, my responsibilities span the platform's delivery and operation, including high-availability deployments, quality assurance through automated testing, security controls, and regulatory compliance.`,
   aboutItems: [
-    {label: 'Location', text: 'Barcelona, Spain', Icon: MapPinIcon},
-    {label: 'Age', text: '22', Icon: CalendarIcon},
-    {label: 'Nationality', text: 'Spanish', Icon: FlagIcon},
-    {label: 'Interests', text: 'Lifelong learning, Challenges, Sports', Icon: SparklesIcon},
-    {label: 'Driving licence', text: 'Yes', Icon: CustomCarIcon},
+    {label: 'Location', text: 'Barcelona, Spain'},
+    {label: 'Age', text: '22'},
+    {label: 'Nationality', text: 'Spanish'},
+    {label: 'Interests', text: 'Lifelong learning, challenges, sports'},
+    {label: 'Driving licence', text: 'Yes'},
   ],
 };
 
@@ -98,55 +79,62 @@ export const aboutData: About = {
  */
 export const portfolioItems: PortfolioItem[] = [
   {
+    title: 'Plusboard',
+    description:
+      'One clipboard for Windows, Linux and Android. Copy on one device and paste on another, over your LAN.',
+    tech: 'Go, Kotlin',
+    image: {src: plusboardImage, alt: 'Plusboard website: copy on one device, paste on another'},
+    links: [
+      {text: 'Website', label: 'Plusboard website', href: 'https://plusboard.noelnovo.dev'},
+      {text: 'Server code', label: 'Plusboard server code', href: 'https://github.com/noelnovo/plusboard_server'},
+      {text: 'Android code', label: 'Plusboard Android code', href: 'https://github.com/noelnovo/plusboard_android'},
+    ],
+  },
+  {
+    title: 'Gcorboud',
+    description: 'Website of the artist Gisèle Corboud, with a publishing pipeline driven by WhatsApp messages.',
+    tech: 'Hugo, Harbor, Argo CD, Vault',
+    image: {src: gcorboudImage, alt: 'Home page of gcorboud.com with a portrait of Gisèle Corboud'},
+    links: [
+      {text: 'Website', label: 'Gcorboud website', href: 'https://gcorboud.com'},
+      {text: 'Code', label: 'Gcorboud code', href: 'https://github.com/noelnovo/gcorboud'},
+    ],
+  },
+  {
     title: 'Wallet Tracker',
-    description: (
-      <>
-        <span className="font-bold">A DevOps-first backend with a DevSecOps touch.</span>
-        <br />
-        A Rust API with its own Android client. GitLab CI, SonarQube and Dependency-Track test and scan it, and Argo CD
-        deploys it to Kubernetes.
-      </>
-    ),
-    url: 'https://github.com/noelnovo/WalletTrackerBackend/',
-    Icon: GithubIcon,
+    description: 'An API with its own Android client. Every change is tested, scanned and deployed to Kubernetes.',
+    tech: 'Rust, GitLab CI, SonarQube, Dependency-Track, Argo CD',
+    links: [
+      {
+        text: 'Code',
+        label: 'Wallet Tracker code',
+        href: 'https://github.com/noelnovo/WalletTrackerBackend',
+      },
+    ],
   },
   {
     title: 'Friends Network',
     description: 'Full stack chat application with clean architecture.',
-    url: 'https://github.com/noelnovo/FriendsNetwork/',
-    Icon: DotNetIcon,
+    tech: '.NET',
+    links: [{text: 'Code', label: 'Friends Network code', href: 'https://github.com/noelnovo/FriendsNetwork'}],
   },
   {
-    title: 'Plusboard Server',
-    description: 'Clipboard sharing daemon for your LAN, written in Go.',
-    url: 'https://github.com/noelnovo/plusboard_server',
-    Icon: GoIcon,
-  },
-  {
-    title: 'Plusboard Android',
-    description: 'Android companion for Plusboard, keeps your clipboard in sync across devices on your LAN.',
-    url: 'https://github.com/noelnovo/plusboard_android',
-    Icon: AndroidIcon,
-  },
-  {
-    title: 'This portfolio itself',
-    description: 'A web resume built with NextJS and TypeScript.',
-    url: 'https://github.com/noelnovo/nn-PortFolio',
-    Icon: TypeScriptIcon,
-  },
-  {
-    title: 'Gcorboud',
-    description:
-      'Hugo portfolio site with a WhatsApp-driven publishing pipeline: immutable Harbor images, ArgoCD GitOps, Vault secrets, and AI-generated titles via OpenCode/Beam Free.',
-    url: 'https://github.com/noelnovo/gcorboud',
-    Icon: GcorboudIcon,
+    title: 'This website',
+    description: 'The page you are reading.',
+    tech: 'Next.js, TypeScript',
+    links: [{text: 'Code', label: 'Code of this website', href: 'https://github.com/noelnovo/nn-PortFolio'}],
   },
   {
     title: 'Spotify account checker',
-    description:
-      "This console application checks if the given credentials are valid or not. Don't judge me, it's just for educational purposes.",
-    url: 'https://github.com/noelnovo/SpotifyAccountChecker',
-    Icon: PythonIcon,
+    description: "Console application that checks if credentials are valid. Don't judge me, it's just for education.",
+    tech: 'Python',
+    links: [
+      {
+        text: 'Code',
+        label: 'Spotify account checker code',
+        href: 'https://github.com/noelnovo/SpotifyAccountChecker',
+      },
+    ],
   },
 ];
 
